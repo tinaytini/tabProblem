@@ -1,14 +1,16 @@
 
 import './App.css'
-import Tabs from './components/Tabs'
-import {tabs, panels} from './data/data'
+import {tabs} from "./data/tabs-data";
+import Tabs from "./components/Tabs.tsx";
+
+
 
 
 function App() {
 
   return (
     <>
-      <Tabs tabs={tabs} panels={panels}/>
+      <Tabs tabs={tabs}/>
     </>
   )
 }

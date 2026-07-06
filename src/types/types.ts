@@ -1,13 +1,11 @@
-export interface Tabs {
-  name: string;
-  id: number;
-  active?: boolean;
-}
+import * as React from "react";
 
-export interface Panels { 
-  name: string;
-  content: string;
-  button: string;
-  active?: boolean;
+
+export type Tabs = {
+  activeTab: number,
+  data: {
+    name: string,
+    panel: React.ReactNode
+  }[]
 }
 

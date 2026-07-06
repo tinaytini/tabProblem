@@ -1,21 +1,19 @@
-import type { Panels } from "../types/types";
+import type { Tabs} from "../types/types";
+
 
 
 interface TabsBodyProps {
-  activePanel: Panels[];
+  data: Tabs['data'];
+  currentIndex: number;
 }
 
-export const TabsBody = ({ activePanel }: TabsBodyProps) => {
+export const TabsBody = ({ data, currentIndex }: TabsBodyProps) => {
+
+  const currentPanel = data[currentIndex]
 
   return (
     <div>
-      {activePanel.map((item) => (
-        <div key={item.name}>
-          <h1>{item.name}</h1>
-          <input type="text" />
-          <button>{item.button}</button>
-        </div>
-      ))}
+      {currentPanel.panel}
     </div>
   );
 };

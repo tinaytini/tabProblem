@@ -1,20 +1,20 @@
-import type { Tabs, Panels } from "../types/types";
+import type { Tabs} from "../types/types";
 
 interface TabButtonProps {
-  tabs: Tabs[];
+  data: Tabs['data'];
+  activeIndex: number;
   handleTabBtn: (name: string) => void;
-  activePanel: Panels[];
 }
 
 
-export const TabButton = ({tabs, handleTabBtn, activePanel }: TabButtonProps) => {
+export const TabButton = ({data, activeIndex,handleTabBtn}: TabButtonProps) => {
 
   return (
     <div className="w-10 flex justify-between gap-2 items-center">
-      {tabs.map(btn => (
+      {data.map((btn, index:number) => (
       <button 
         key={btn.name} 
-        className={`${activePanel[0].name === btn.name? "bg-blue-600" : "bg-white"} px-4 w-fit`}
+        className={`${index === activeIndex? "bg-blue-600" : "bg-white"} px-4 w-fit`}
         onClick={() => handleTabBtn(btn.name)}>{btn.name}</button>
     ))}
     </div>
